@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story - Selamanya Bersamamu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255,255,255,0.6);
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.5); }
+            to { text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.8); }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .love-quote {
+            background: rgba(255,255,255,0.1);
+            padding: 20px 40px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        /* Couple Cards */
+        .couple-section {
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: rgba(255,255,255,0.95);
+            padding: 50px 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            backdrop-filter: blur(15px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .profile-card:hover::before {
+            left: 100%;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.25);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .profile-card:hover .profile-img {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .profile-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .profile-title {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Love Story */
+        .story-section {
+            padding: 100px 0;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            margin: 50px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .story-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.95);
+        }
+
+        /* Memories */
+        .memories {
+            padding: 80px 0;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .memory-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f, #4d96ff, #ff6b6b);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .memory-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Forever Section */
+        .forever {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .promise {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 60px 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .promise-text {
+            font-size: 1.5rem;
+            color: white;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .promise-hearts {
+            font-size: 4rem;
+            color: #ff6b9d;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .couple-section { grid-template-columns: 1fr; }
+            .story-title { font-size: 3rem; }
+            .profile-name { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Love You Sayangkuu Ciaa</h1>
+            <p>Dua jiwa yang bertemu, dua hati yang bersatu, satu cinta yang abadi</p>
+            <div class="love-quote">
+                "Di setiap detik kehidupan kita, aku bersyukur karena ada kamu"
+            </div>
+        </section>
+
+        <!-- Couple Section -->
+        <section class="couple-section">
+            <div class="profile-card">
+                <div class="profile-img">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2 class="profile-name">Ciaa</h2>
+                <p class="profile-title">Pasangan Indah • Cinta Sejati</p>
+                <p>Yang selalu mengerti setiap kata tak terucapku, yang membuat duniaku ini lebih indah dengan kamu.</p>
+            </div>
+            <div class="profile-card">
+                <div class="profile-img">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2 class="profile-name">Regihh</h2>
+                <p class="profile-title">Pasangan Indah • Cinta Sejati</p>
+                <p>Yang mengajarkanku arti cinta sejati, yang membuat setiap hari menjadi petualangan indah.</p>
+            </div>
+        </section>
+
+        <!-- Love Story -->
+        <section class="story-section">
+            <h2 class="story-title">Kisah Cinta Kami</h2>
+            <div class="story-content">
+                Pertemuan kami seperti ditakdirkan oleh alam semesta. Dari obrolan ringan, tumbuh rasa yang dalam. 
+                Setiap momen bersama menjadi kenangan tak ternilai. Cinta ini bukan hanya kata-kata, 
+                tapi bukti nyata dalam setiap langkah kita menuju masa depan bersama.
+            </div>
+        </section>
+
+        <!-- Memories -->
+        <section class="memories">
+            <h2 style="text-align: center; font-family: 'Great Vibes', cursive; font-size: 4rem; color: white; margin-bottom: 20px;">Kenangan Manis</h2>
+            <div class="memories-grid">
+                <div class="memory-card">
+                    <div class="memory-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Momen Terindah</h3>
+                    <p>Momen-momen indah yang diabadikan dalam dalam perjalan cinta kita</p>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Waktu Berkualitas</h3>
+                    <p>Setiap detik bersamamu jauh lebih berharga dari emas</p>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Kejutan Manis</h3>
+                    <p>Kecil tapi penuh makna, seperti cinta kita yang tulus</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forever Promise -->
+        <section class="forever">
+            <div class="promise">
+                <div class="promise-text">
+                    "Cia Sayangg Aku berjanji mencintaimu dengan sepenuh hati, dalam suka dan duka, 
+                    hingga akhir waktu. Kamu adalah rumahku, pelabuhanku, dan duniaku."
+                </div>
+                <div class="promise-hearts">
+                    <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['♥', '💕', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Generate hearts continuously
+        setInterval(createHeart, 300);
+
+        // Smooth scroll and animations
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.profile-card, .memory-card, .story-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
